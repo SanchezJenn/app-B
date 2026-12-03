@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% set editing = student is not none %}
+{% block title %}{{ 'Editar estudiante' if editing else 'Nuevo estudiante' }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('dashboard') }}">Estudiantes</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ 'Editar' if editing else 'Nuevo' }}</li>
+      </ol>
+    </nav>
+
+    <div class="card">
+      <div class="card-body p-4">
+        <h1 class="h4 mb-4">{{ 'Editar estudiante' if editing else 'Nuevo estudiante' }}</h1>
+
+        <form method="post" enctype="multipart/form-data" novalidate>
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="first_name" class="form-label">Nombre</label>
+              <input type="text" id="first_name" name="first_name" required
+                     class="form-control {{ 'is-invalid' if errors.first_name }}"
+                     value="{{ form.first_name or '' }}">
+              <div class="invalid-feedback">{{ errors.first_name }}</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="last_name" class="form-label">Apellido</label>
+              <input type="text" id="last_name" name="last_name" required
+                     class="form-control {{ 'is-invalid' if errors.last_name }}"
+                     value="{{ form.last_name or '' }}">
+              <div class="invalid-feedback">{{ errors.last_name }}</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="cedula" class="form-label">Cédula</label>
+              <input type="text" id="cedula" name="cedula" required
+                     class="form-control {{ 'is-invalid' if errors.cedula }}"
+                     value="{{ form.cedula or '' }}">
+              <div class="invalid-feedback">{{ errors.cedula }}</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="email" class="form-label">Correo electrónico</label>
+              <input type="email" id="email" name="email" required
+                     class="form-control {{ 'is-invalid' if errors.email }}"
+                     value="{{ form.email or '' }}">
+              <div class="invalid-feedback">{{ errors.email }}</div>
+            </div>
+
+            <div class="col-md-8">
+              <label for="career" class="form-label">Carrera</label>
+              <input type="text" id="career" name="career" required
+                     class="form-control {{ 'is-invalid' if errors.career }}"
+                     value="{{ form.career or '' }}">
+              <div class="invalid-feedback">{{ errors.career }}</div>
+            </div>
+
+            <div class="col-md-4">
+              <label for="semester" class="form-label">Semestre</label>
+              <input type="number" id="semester" name="semester" min="1" max="14" required
+                     class="form-control {{ 'is-invalid' if errors.semester }}"
+                     value="{{ form.semester or '' }}">
+              <div class="invalid-feedback">{{ errors.semester }}</div>
+            </div>
+
+            <div class="col-12">
+              <label for="file" class="form-label">Archivo (foto o PDF)</label>
+              <input type="file" id="file" name="file"
+                     accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"
+                     class="form-control {{ 'is-invalid' if errors.file }}">
+              <div class="invalid-feedback">{{ errors.file }}</div>
+              <div class="form-text">PDF, PNG o JPG. Máximo 5 MB.</div>
+
+              {% if editing and student['file_name'] %}
+              <div class="mt-2 p-2 border rounded bg-light d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span><i class="bi bi-paperclip me-1"></i>Archivo actual:
+                  <a href="{{ url_for('student_file', student_id=student['id']) }}" target="_blank" rel="noopener">{{ student['file_original'] }}</a>
+                </span>
+                <span class="form-check m-0">
+                  <input class="form-check-input" type="checkbox" name="remove_file" value="1" id="remove_file">
+                  <label class="form-check-label" for="remove_file">Quitar archivo</label>
+                </span>
+              </div>
+              <div class="form-text">Si subes un archivo nuevo, reemplaza al actual.</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-end gap-2 mt-4">
+            <a href="{{ url_for('student_detail', student_id=student['id']) if editing else url_for('dashboard') }}"
+               class="btn btn-outline-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-primary">{{ 'Guardar cambios' if editing else 'Registrar estudiante' }}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

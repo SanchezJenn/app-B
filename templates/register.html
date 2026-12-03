@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Crear cuenta{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="card">
+    <div class="card-body p-4">
+      <h1 class="h4 mb-1">Crear cuenta</h1>
+      <p class="text-muted mb-4">Regístrate para administrar los estudiantes.</p>
+
+      <form method="post" novalidate>
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+
+        <div class="mb-3">
+          <label for="full_name" class="form-label">Nombre completo</label>
+          <input type="text" id="full_name" name="full_name" autocomplete="name"
+                 class="form-control {{ 'is-invalid' if errors.full_name }}"
+                 value="{{ form.full_name or '' }}" required>
+          <div class="invalid-feedback">{{ errors.full_name }}</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label">Correo electrónico</label>
+          <input type="email" id="email" name="email" autocomplete="email"
+                 class="form-control {{ 'is-invalid' if errors.email }}"
+                 value="{{ form.email or '' }}" required>
+          <div class="invalid-feedback">{{ errors.email }}</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="password" class="form-label">Contraseña</label>
+          <input type="password" id="password" name="password" autocomplete="new-password"
+                 class="form-control {{ 'is-invalid' if errors.password }}" minlength="8" required>
+          <div class="invalid-feedback">{{ errors.password }}</div>
+          <div class="form-text">Mínimo 8 caracteres.</div>
+        </div>
+
+        <div class="mb-4">
+          <label for="confirm_password" class="form-label">Confirmar contraseña</label>
+          <input type="password" id="confirm_password" name="confirm_password" autocomplete="new-password"
+                 class="form-control {{ 'is-invalid' if errors.confirm_password }}" required>
+          <div class="invalid-feedback">{{ errors.confirm_password }}</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Crear cuenta</button>
+      </form>
+    </div>
+  </div>
+  <p class="text-center mt-3 mb-0">¿Ya tienes cuenta? <a href="{{ url_for('login') }}">Inicia sesión</a></p>
+</div>
+{% endblock %}
